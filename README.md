@@ -83,42 +83,14 @@
 
 
 ### build your own local
-Add a local .env file
+No API keys are needed, only a GitHub token to look up repo details.
+Star events come from [OpenDigger](https://github.com/igrigorik/gharchive.org/issues/323) (last 24 hourly files, about 15 GB, streamed and not saved).
 
-for GOOGLE_SERVICE_KEY
-steps:
-- goto google cloud
-- add a new project
-- in the project
-  - goto **IAM Admin**
-  - create a new **service account** (make sure it is **owner**, in the second step)
-  - at the service account line, click **action** goto **manage keys**
-    - add new key
-    - download the json file
-    - copy all of the json content and encode to base64
-    - copy all of the base64 content to env file
-    - GOOGLE_SERVICE_KEY="the base64 content"
+yarn install
 
+GITHUB_TOKEN=$(gh auth token) yarn fetch-data
 
-1. need a secret key file of Google Cloud's service account
-
-2. the service account is the owner of the project
-
-3. convert the file to base64 and copy to GOOGLE_SERVICE_KEY="the base64 content"
-
-
-
-for MY_GITHUB_TOKEN
-
-goto https://github.com/settings/tokens -> classic -> Generate new token
-
-the .env file
-
-![image](https://github.com/yanggggjie/rising-repo/blob/main/example/env-setting.png)
-
-pnpm install
-
-pnpm run dev
+yarn dev
 
 http://localhost:3000/rising-repo
 
@@ -128,10 +100,6 @@ Enable GitHub Pages
 
 ![image](https://github.com/yanggggjie/rising-repo/blob/main/example/pages-setting.png)
 
-
-Add Secret
-
-![image](https://github.com/yanggggjie/rising-repo/blob/main/example/secret-setting.png)
 
 To deploy
 

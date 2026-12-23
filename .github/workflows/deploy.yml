@@ -33,17 +33,13 @@ jobs:
       - name: Install dependencies with yarn
         run: yarn install
 
-      - name: Fetch data (outside next build to avoid patched fetch)
-        run: node scripts/fetch-data.mjs
+      - name: Fetch data
+        run: yarn run fetch-data
         env:
-          MY_GITHUB_TOKEN: ${{ secrets.MY_GITHUB_TOKEN }}
-          GOOGLE_SERVICE_KEY: ${{ secrets.GOOGLE_SERVICE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build the project with yarn
-        run: yarn run build-with-local-data
-        env:
-          MY_GITHUB_TOKEN: ${{ secrets.MY_GITHUB_TOKEN }}
-          GOOGLE_SERVICE_KEY: ${{ secrets.GOOGLE_SERVICE_KEY }}
+        run: yarn run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
